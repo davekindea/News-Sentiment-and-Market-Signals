@@ -1,0 +1,41 @@
+dataset,text,true_label,tfidf_pred,finbert_pred,llm_pred
+FinancialPhraseBank,Net sales decreased to EUR 91.6 mn from EUR 109mn in the corresponding period in 2005 .,negative,negative,negative,positive
+FinancialPhraseBank,"CapMan said the deal 's effect on its cash flow for 2009 totals EUR3 .4 m , but the transaction would not affect its financial results for 2009 as it was executed at fair value .",neutral,neutral,neutral,negative
+FinancialPhraseBank,The new policy was also aimed at making the companies more profitable and competitive .,positive,positive,positive,neutral
+FinancialPhraseBank,It posted a turnover of 4.5 mln euro $ 6.1 mln and an operating profit of 1.5 mln euro $ 2.0 mln for 2006 .,neutral,neutral,neutral,positive
+FinancialPhraseBank,"In 2009 , it reported net sales of approximately EUR 6mn .",neutral,neutral,neutral,negative
+FinancialPhraseBank,"The new company , DiaPol S.r.l. , would manufacture tools meant for glass and stone pre-processing .",neutral,neutral,neutral,negative
+FinancialPhraseBank,Viking Line head Jan Kaarstroem told TT that his company 's ferries were well equipped to handle ice and that all the passengers were safe .,positive,positive,positive,negative
+FinancialPhraseBank,"Please inform IR Johanna Koskinen of your participation no later than 20 April at 10 a.m. A telephone conference for financial analysts and investors , conducted in English , will begin at 3:00 p.m. Finnish time ( EET ) .",neutral,neutral,neutral,negative
+FinancialPhraseBank,"The group intends to relocate warehouse and office space in Loudeac and Saint Marcel to Morvillars , in the east of the country , where it already operates a hook manufacturing and distribution unit .",neutral,neutral,neutral,positive
+FinancialPhraseBank,The event can be followed on-line via Orion 's Finnish homepage at www.orion.fi as well as via the Kauppalehti Live web service at www.kauppalehti.fi/live .,neutral,neutral,neutral,positive
+FinancialPhraseBank,The goal is to secure the company 's profitability and competitiveness .,neutral,neutral,positive,positive
+FinancialPhraseBank,"Glaston , headquartered in Tampere , Finland , is a growing and international glass technology company .",neutral,neutral,neutral,positive
+FinancialPhraseBank,"In 2006 , the company intends to invest significantly in expanding its distribution and maintenance network .",positive,positive,positive,neutral
+FinancialPhraseBank,"Also , a six-year historic analysis is provided for this market .",neutral,neutral,neutral,positive
+FinancialPhraseBank,The company also said that the deployment of the Danish 4G network continues and it expects to cover 75 % of the Danish population in 2011 .,neutral,positive,positive,neutral
+FinancialPhraseBank,"The outsourcing agreement , which covers equipment and depots in Turku and Tampere , will run for five years , Cramo said on Thursday .",neutral,neutral,neutral,negative
+FinancialPhraseBank,"Furthermore , our fully electrically driven cranes are environmentally friendly .",positive,positive,neutral,positive
+FinancialPhraseBank,"Russian export duties will activate harvesting in Finland , and sales in Russia will increase also .",positive,positive,positive,neutral
+FinancialPhraseBank,"Within the framework of the partnership , Nokia Siemens Networks has signed an initial framework purchase agreement with Sitronics subsidiary , JSC Mikron , which is the largest manufacturer and exporter of microelectronic components in Russia .",positive,positive,positive,negative
+FinancialPhraseBank,"According to Scanfil 's President Harri Takanen , Scanfil 's investment activity proceeded according to the strategy on several fronts in 2010 .",neutral,neutral,neutral,positive
+FinancialPhraseBank,"Last year , the firm also acquired Realprojekti Oy , a real estate development company , to advise CapMan on its property activities .",neutral,neutral,neutral,positive
+FinancialPhraseBank,Managing Director Timo Kohtam+ñki of Lemmink+ñinen Infra nevertheless points out the continued need for infrastructure construction in the Baltic markets .,neutral,neutral,positive,neutral
+FinancialPhraseBank,"Glaston 's well-known brands are Bavelloni , in pre-processing machines and tools , Tamglass and Uniglass , in safety glass machines and Albat + Wirsam in software solutions .",neutral,neutral,neutral,positive
+FinancialPhraseBank,Nordstjernan has used its option to buy another 22.4 % stake of Salcomp 's shares and votes .,neutral,neutral,neutral,negative
+FinancialPhraseBank,The customer is local company Etera Mutual Pension Insurance Co and the principal tenant of the unit will be media company Alma Media Corp HEL : ALN1V .,neutral,neutral,neutral,negative
+FinancialPhraseBank,"On 20 March 2006 , Stora Enso refused to comment the news in any way .",neutral,negative,neutral,negative
+FinancialPhraseBank,"The Russian government will contribute 20 % of the necessary funds , he said .",neutral,neutral,neutral,positive
+FinancialPhraseBank,"After the takeover , Cramo will become the second largest rental services provider in the Latvian market .",positive,positive,positive,negative
+FinancialPhraseBank,"At the end of March 2009 , the company 's loans amounted to EUR 10.113 mn .",neutral,negative,neutral,negative
+FinancialPhraseBank,"The subscriptions increase Cargotec 's share capital by EUR 27,060 .",positive,positive,positive,negative
+FinancialPhraseBank,"Finnish holding company Panostaja Oyj said on June 12 , 2007 it has signed a letter of intent to acquire local Lahden Lampokasittely Oy and Heatmasters Oy , active in the heat treatment of metals , for a total 3.1 mln euro ( $ 4.1 mln ) .",neutral,positive,positive,negative
+FinancialPhraseBank,Turnover rose to EUR21m from EUR17m .,positive,positive,positive,neutral
+FinancialPhraseBank,"Nordea Pankki Suomi Oyj , according to previously announced , has made forward contracts on Alma Media Corporation shares .",neutral,neutral,positive,negative
+FinancialPhraseBank,"Anttila 's online department store - NetAnttila - has an established position as the best-known , most visited and most shopped online store in Finland  .",neutral,neutral,positive,positive
+FinancialPhraseBank,The compnay also said that it would lower the price of development projects by about one third compared with last November .,neutral,negative,neutral,negative
+FinancialPhraseBank,"These companies own a 20,000 sq. m. office and commercial building and substantial amount of building right for a new shopping center in Liljeholmen , Stockholm .",neutral,neutral,neutral,positive
+FinancialPhraseBank,"Under the transaction agreement , Metsaliitto will purchase 24.7 % of Metsa-Botnia 's shares from UPM and 3 % from M-real .",neutral,neutral,neutral,negative
+FinancialPhraseBank,"It also includes the installation of new equipment , training and start-up services , as well as service work of the shoe press delivered by Vaahto in 2001 .",neutral,neutral,neutral,positive
+FinancialPhraseBank,After 1 April 2007 Cencorp will not have any own employees in the territory .,neutral,neutral,neutral,negative
+FinancialPhraseBank,Exel wants to serve its industrial customers with individual products .,neutral,neutral,neutral,positive
