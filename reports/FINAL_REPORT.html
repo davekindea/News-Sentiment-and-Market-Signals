@@ -2,143 +2,334 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Final Report — Project 5: News Sentiment and Market Signals</title>
+<title>News Sentiment and Market Signals — Final Report</title>
 <style>
-  @page { size: A4; margin: 16mm 16mm 18mm 16mm; }
+  @page {
+    size: A4;
+    margin: 20mm 20mm 20mm 20mm;
+  }
   body {
-    font-family: "Segoe UI", Calibri, Arial, sans-serif;
-    font-size: 10pt;
-    line-height: 1.48;
-    color: #1e293b;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 11.5pt;
+    line-height: 1.5;
+    color: #111111;
     margin: 0;
   }
-  .header-banner {
-    border-bottom: 2.5px solid #0f3d68;
-    padding-bottom: 10px;
-    margin-bottom: 14px;
+  /* Cover Page */
+  .cover-page {
+    page-break-after: always;
+    text-align: center;
+    padding-top: 28mm;
   }
-  h1 { font-size: 18pt; color: #0f3d68; margin: 0 0 6px 0; line-height: 1.22; }
-  .meta { font-size: 9.2pt; color: #475569; }
-  h2 {
+  .cover-uni {
+    font-size: 16pt;
+    font-weight: bold;
+    margin-bottom: 6px;
+  }
+  .cover-college {
+    font-size: 13.5pt;
+    font-weight: bold;
+    margin-bottom: 4px;
+  }
+  .cover-school {
     font-size: 13pt;
-    color: #0f3d68;
-    margin: 16px 0 6px 0;
-    border-bottom: 1px solid #cbd5e1;
-    padding-bottom: 3px;
+    margin-bottom: 4px;
+  }
+  .cover-program {
+    font-size: 12.5pt;
+    margin-bottom: 18px;
+  }
+  .cover-course {
+    font-size: 13pt;
+    font-weight: bold;
+    margin-bottom: 6px;
+  }
+  .cover-type {
+    font-size: 12pt;
+    margin-bottom: 24px;
+  }
+  .cover-title {
+    font-size: 15.5pt;
+    font-weight: bold;
+    margin: 0 auto 32px auto;
+    padding: 10px 14px;
+    border-top: 1.5px solid #111111;
+    border-bottom: 1.5px solid #111111;
+    width: 88%;
+  }
+  .cover-info {
+    width: 72%;
+    margin: 0 auto 36px auto;
+    text-align: left;
+    font-size: 12pt;
+    line-height: 1.8;
+  }
+  .cover-footer {
+    margin-top: 28px;
+    font-size: 12pt;
+    line-height: 1.8;
+  }
+
+  /* Table of Contents */
+  .toc-page {
+    page-break-after: always;
+  }
+  .toc-title {
+    font-size: 14pt;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 14px;
+    border-bottom: 1px solid #333333;
+    padding-bottom: 4px;
+  }
+  .toc-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 11.5pt;
+    line-height: 1.75;
+  }
+  .toc-sub {
+    padding-left: 22px;
+    font-size: 11pt;
+  }
+
+  /* Headings & Body */
+  h1 {
+    font-size: 14pt;
+    font-weight: bold;
+    margin: 18px 0 6px 0;
+    border-bottom: 1px solid #444444;
+    padding-bottom: 2px;
     page-break-after: avoid;
   }
-  h3 { font-size: 10.8pt; color: #1e3a5f; margin: 11px 0 4px 0; page-break-after: avoid; }
-  p { margin: 5px 0 8px 0; text-align: justify; }
-  ul, ol { margin: 4px 0 9px 20px; padding: 0; }
-  li { margin-bottom: 4px; }
+  h2 {
+    font-size: 12pt;
+    font-weight: bold;
+    margin: 13px 0 4px 0;
+    page-break-after: avoid;
+  }
+  p {
+    margin: 0 0 9px 0;
+    text-align: justify;
+  }
+  ul, ol {
+    margin: 4px 0 10px 24px;
+    padding: 0;
+  }
+  li {
+    margin-bottom: 4px;
+  }
+
+  /* Tables */
   table {
     width: 100%;
     border-collapse: collapse;
-    margin: 8px 0 12px 0;
-    font-size: 8.8pt;
+    margin: 10px 0 14px 0;
+    font-size: 9.8pt;
     page-break-inside: avoid;
   }
-  th, td { border: 0.7px solid #cbd5e1; padding: 5px 7px; text-align: left; }
-  th { background-color: #eef4fa; color: #0f3d68; font-weight: 600; }
-  .num { text-align: right; }
+  th, td {
+    border: 0.75px solid #444444;
+    padding: 4px 6px;
+    text-align: left;
+  }
+  th {
+    background-color: #f0f0f0;
+    font-weight: bold;
+  }
+  .num {
+    text-align: right;
+  }
+  .table-caption {
+    font-size: 10pt;
+    font-weight: bold;
+    margin: 10px 0 3px 0;
+    page-break-after: avoid;
+  }
+
+  /* Figures */
   .figure-block {
     margin: 12px 0 14px 0;
     text-align: center;
     page-break-inside: avoid;
-    background: #f8fafc;
-    border: 0.8px solid #e2e8f0;
-    border-radius: 5px;
-    padding: 8px;
   }
-  .figure-block img { max-width: 100%; height: auto; border: 0.5px solid #cbd5e1; }
-  .caption { font-size: 8.5pt; color: #475569; margin-top: 6px; text-align: left; line-height: 1.35; }
-  .callout {
-    background: #f1f5f9;
-    border-left: 3.5px solid #0f3d68;
-    padding: 8px 11px;
-    margin: 9px 0 11px 0;
-    font-size: 9.4pt;
+  .figure-block img {
+    max-width: 96%;
+    height: auto;
+    border: 0.6px solid #999999;
+  }
+  .caption {
+    font-size: 9.8pt;
+    color: #222222;
+    margin-top: 5px;
+    text-align: justify;
+    line-height: 1.38;
+  }
+  .model-card-box {
+    border: 1px solid #444444;
+    padding: 10px 14px;
+    margin: 10px 0 14px 0;
+    background-color: #fafafa;
     page-break-inside: avoid;
   }
-  .model-card {
-    background: #f8fafc;
-    border: 1px solid #94a3b8;
-    border-radius: 6px;
-    padding: 10px 12px;
-    margin-top: 10px;
-    font-size: 9.2pt;
-    page-break-inside: avoid;
+  code {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 9.8pt;
   }
-  code { background: #f1f5f9; padding: 1px 4px; border-radius: 3px; font-size: 8.8pt; }
 </style>
 </head>
 <body>
 
-<div class="header-banner">
-  <h1>News Sentiment and Market Signals: FinBERT vs. Zero-Shot LLM Under Purged Walk-Forward Validation</h1>
-  <div class="meta">
-    <strong>Course:</strong> Selected Topics in Artificial Intelligence (MSc) — AI in Financial Services &nbsp;|&nbsp;
-    <strong>Project:</strong> Project 5 (Group B: Representation &amp; Markets)<br>
-    <strong>Instructor:</strong> Natnael Argaw (PhD), School of Information Technology and Engineering, Addis Ababa University &nbsp;|&nbsp;
-    <strong>Student:</strong> Dawit Bekele (<code>davekindea</code>)
+<!-- ==================== COVER PAGE ==================== -->
+<div class="cover-page">
+  <div class="cover-uni">Addis Ababa University</div>
+  <div class="cover-college">College of Technology and Built Environment</div>
+  <div class="cover-school">School of Information Technology and Engineering</div>
+  <div class="cover-program">Masters of Artificial Intelligence</div>
+
+  <div class="cover-course">Selected Topics in Artificial Intelligence: AI in Financial Services</div>
+  <div class="cover-type">Individual Project Assignment (Project 5)</div>
+
+  <div class="cover-title">
+    Title: News Sentiment and Market Signals<br>
+    <span style="font-size: 12pt; font-weight: normal;">FinBERT vs. Zero-Shot LLM Sentiment and Long/Short Backtesting Under Purged Walk-Forward Validation</span>
+  </div>
+
+  <div class="cover-info">
+    <strong>Student Name:</strong> Dawit Kindea<br>
+    <strong>Student ID:</strong> GSR/5438/18<br>
+    <strong>GitHub Account:</strong> <code>davekindea</code>
+  </div>
+
+  <div class="cover-footer">
+    <strong>Instructor:</strong> Natnael Argaw (PhD)<br>
+    <strong>Submission Date:</strong> December 7, 2026
   </div>
 </div>
 
-<div class="callout">
-  <strong>Executive Summary:</strong> This project builds and audits an end-to-end financial news sentiment pipeline comparing simple baselines (Loughran–McDonald lexicon, TF-IDF + Logistic Regression, and 5-day price momentum) against <code>ProsusAI/finbert</code> and a zero-shot LLM (<code>Qwen/Qwen2.5-0.5B-Instruct</code>). On formal sentences (Financial PhraseBank), FinBERT achieves <strong>0.882 Macro-F1</strong> (vs. 0.736 TF-IDF, 0.495 Zero-Shot LLM), whereas under domain shift (FiQA) the Zero-Shot LLM (<strong>0.493 Macro-F1</strong>) slightly edges out FinBERT (0.481) at ~10&times; higher latency. In a 5-fold <strong>purged walk-forward</strong> dollar-neutral long/short backtest across 30 liquid US equities (2017–2020), all NLP models generate positive Rank IC and positive gross Sharpe before costs, yet <strong>all 1-day strategies turn negative after 10 bps transaction costs</strong> due to ~90% daily turnover. Extending the holding horizon to 3–5 days partially recovers net Sharpe (+0.420 TF-IDF at 3d; +0.273 FinBERT at 5d), while low Deflated Sharpe probabilities (&lt;0.30) confirm that low signal-to-noise (Challenge C4) and trading costs (Challenge C1) dominate.
+<!-- ==================== TABLE OF CONTENTS ==================== -->
+<div class="toc-page">
+  <div class="toc-title">Table of Contents</div>
+  <ul class="toc-list">
+    <li>1. Introduction</li>
+    <li class="toc-sub">1.1 Background and Motivation</li>
+    <li class="toc-sub">1.2 Industry Precedent and Job of Finance</li>
+    <li class="toc-sub">1.3 Dominant Machine Learning Challenges (C1–C6)</li>
+    <li>2. Related Work and Theoretical Background</li>
+    <li class="toc-sub">2.1 Dictionary and Linear Baselines in Financial NLP</li>
+    <li class="toc-sub">2.2 Pretrained Financial Transformers and Zero-Shot LLMs</li>
+    <li class="toc-sub">2.3 Temporal Validation and Backtest Overfitting</li>
+    <li>3. Data and Methodology</li>
+    <li class="toc-sub">3.1 Datasets and Strict Market-Hours Timestamp Alignment</li>
+    <li class="toc-sub">3.2 Baseline and State-of-the-Art Models</li>
+    <li class="toc-sub">3.3 Long/Short Backtest and Purged Walk-Forward Protocol</li>
+    <li>4. Experimental Results and Discussion</li>
+    <li class="toc-sub">4.1 NLP Sentiment Classification Results</li>
+    <li class="toc-sub">4.2 Purged Walk-Forward Market Signal and Portfolio Results</li>
+    <li class="toc-sub">4.3 Transaction Cost Sensitivity and Holding-Horizon Ablations</li>
+    <li class="toc-sub">4.4 Regime Drift Across Walk-Forward Folds</li>
+    <li class="toc-sub">4.5 Qualitative Error Analysis</li>
+    <li>5. Responsible-AI Evaluation and Governance</li>
+    <li class="toc-sub">5.1 Global and Local Explainability (SHAP and Token Occlusion)</li>
+    <li class="toc-sub">5.2 Perturbation Robustness and Ticker Bias Audit</li>
+    <li class="toc-sub">5.3 Failure Modes, Detection, and Governance Response</li>
+    <li>6. Model Card</li>
+    <li>7. Conclusion and Future Work</li>
+    <li>8. References and Academic Integrity</li>
+  </ul>
 </div>
 
-<h2>1. Problem Formulation, Industry Precedent &amp; Challenges (C1–C6)</h2>
-<h3>1.1 Which Job of Finance This Serves</h3>
+<!-- ==================== 1. INTRODUCTION ==================== -->
+<h1>1. Introduction</h1>
+
+<h2>1.1 Background and Motivation</h2>
 <p>
-  Modern financial AI spans four core functions: (1) risk and credit underwriting, (2) fraud and financial crime detection, (3) <strong>price discovery, capital allocation, and active investment management</strong>, and (4) customer service and operations. <strong>News Sentiment and Market Signals</strong> serves <strong>price discovery and active capital allocation</strong>. Equity markets continuously assimilate unstructured text—earnings headlines, guidance revisions, analyst notes, and macro shocks. Transforming raw headlines into calibrated cross-sectional polarity signals allows a systematic portfolio to allocate capital long toward positive-surprise issuers and short toward deteriorating ones.
+  Financial markets react continuously to new information. Every trading day, earnings announcements, analyst revisions, regulatory filings, and breaking news headlines alter investor expectations about future cash flows and firm risk. Unlike structured balance-sheet variables that update quarterly, news arrives at irregular timestamps in unstructured natural language. Converting that text into a reliable quantitative trading signal is one of the central problems of applied artificial intelligence in finance.
+</p>
+<p>
+  At the same time, high accuracy on a static text-classification benchmark does not guarantee profitable trading in live markets. Financial return series have very low signal-to-noise ratios, news released after market hours cannot be traded at that day's closing price, and frequent portfolio rebalancing incurs transaction costs that can erase small predictive edges. The goal of this project is to build an end-to-end, leakage-free pipeline that evaluates financial sentiment models honestly—first on standard NLP benchmarks and then in a realistic long/short equity backtest after transaction costs using purged walk-forward validation.
 </p>
 
-<h3>1.2 Industry Precedent</h3>
+<h2>1.2 Industry Precedent and Job of Finance</h2>
+<p>
+  Among the four core jobs of finance—credit and risk allocation, fraud and crime prevention, price discovery and capital allocation, and customer operations—this project directly addresses <strong>price discovery, capital allocation, and active portfolio management</strong>. By scoring corporate news cross-sectionally, an asset manager can tilt capital toward companies experiencing positive fundamental surprises and away from firms facing negative shocks.
+</p>
+<p>
+  In industry, <strong>Bloomberg</strong> processes millions of news articles and press releases in real time to attach entity-level sentiment, relevance, and novelty scores to terminal feeds. Similarly, systematic <strong>quantitative hedge funds</strong> (such as Two Sigma, Man AHL, and D.E. Shaw) combine NLP-derived sentiment factors with price momentum and fundamental ratios inside market-neutral equity books. In institutional practice, classification F1 is treated only as a sanity check; deployment decisions depend on cross-sectional Information Coefficient (IC) and Sharpe ratio net of trading costs.
+</p>
+
+<h2>1.3 Dominant Machine Learning Challenges (C1–C6)</h2>
+<p>
+  Six structural challenges govern financial AI systems. In this project, <strong>C4 (Low Signal-to-Noise)</strong> is the dominant challenge because daily stock returns are largely unpredictable noise and naive backtests easily overfit. To address C4, we use expanding <strong>Purged Walk-Forward Cross-Validation</strong> (5 folds with a 5-day purge window and 5-day embargo), compute the <strong>Deflated Sharpe Ratio (DSR)</strong> to adjust for multiple testing, and compare against simple baselines.
+</p>
+<p>
+  The remaining five challenges also shape the system design. For <strong>C1 (Imbalance and Asymmetric Costs)</strong>, neutral headlines dominate text corpora—requiring Macro-F1 rather than accuracy—and daily rebalancing generates roughly 90% daily turnover, requiring evaluation across 0, 5, 10, and 20 bps one-way transaction costs. For <strong>C2 (Drift and Adversaries)</strong>, macroeconomic regimes shift between 2018 and 2020, which we inspect fold by fold. For <strong>C3 (Delayed and Biased Labels)</strong>, headlines arriving at or after 09:30 ET cannot be traded at that morning's opening price, so all timestamps are aligned strictly to the next tradable market open. For <strong>C5 (Explainability and Fairness)</strong>, we audit token attributions and cross-ticker sentiment skew. Finally, for <strong>C6 (Latency and Scale)</strong>, we measure inference latency in milliseconds per headline across all model families.
+</p>
+
+<!-- ==================== 2. RELATED WORK ==================== -->
+<h1>2. Related Work and Theoretical Background</h1>
+
+<h2>2.1 Dictionary and Linear Baselines in Financial NLP</h2>
+<p>
+  Early financial text analysis relied on domain-specific word lists because general-purpose sentiment lexicons misclassify accounting terms such as "liability," "tax," or "depreciation." Loughran and McDonald (2011) constructed a financial sentiment dictionary from corporate 10-K filings that remains a standard interpretable baseline. Supervised linear models using TF-IDF n-grams paired with regularized Logistic Regression provide a stronger yet still transparent benchmark, though bag-of-ngrams representations struggle with syntactic negation and mixed clauses.
+</p>
+
+<h2>2.2 Pretrained Financial Transformers and Zero-Shot LLMs</h2>
+<p>
+  Araci (2019) introduced FinBERT by continuing BERT pretraining on financial news corpora and fine-tuning on Financial PhraseBank (Malo et al., 2014). Transformer encoders capture contextual negation and clause structure far better than n-gram models. More recently, instruction-tuned large language models (LLMs) have enabled zero-shot sentiment classification without task-specific fine-tuning. However, zero-shot LLMs carry higher inference latency and can show sensitivity to prompt wording and numeric expressions.
+</p>
+
+<h2>2.3 Temporal Validation and Backtest Overfitting</h2>
+<p>
+  Standard random k-fold cross-validation leaks future market regimes and overlapping return windows into training splits. Following López de Prado (2018), purged walk-forward validation removes training observations whose label horizon overlaps the test boundary. In addition, Bailey and López de Prado (2014) proposed the Deflated Sharpe Ratio (DSR), which penalizes observed Sharpe ratios for non-normal skewness, excess kurtosis, sample length, and the number of strategy trials tested.
+</p>
+
+<!-- ==================== 3. DATA AND METHODOLOGY ==================== -->
+<h1>3. Data and Methodology</h1>
+
+<h2>3.1 Datasets and Strict Market-Hours Timestamp Alignment</h2>
+<p>
+  Three public datasets are used in this study, all processed with fixed random seed <code>42</code>:
+</p>
 <ul>
-  <li><strong>Bloomberg (Bloomberg News Sentiment &amp; Terminal Analytics):</strong> Parses millions of financial news stories and press releases in real time, attaching entity-level sentiment polarity, novelty, and relevance scores with millisecond timestamps for institutional desks and systematic factor feeds.</li>
-  <li><strong>Quantitative Hedge Funds (e.g., Two Sigma, Man AHL, D.E. Shaw):</strong> Integrate NLP sentiment factors into market-neutral long/short equity books alongside price and fundamental signals. Crucially, quant funds treat NLP classification accuracy (F1) only as an intermediate diagnostic; production viability is governed by cross-sectional <strong>Information Coefficient (IC)</strong> and <strong>Sharpe ratio net of transaction costs</strong> under strict out-of-sample temporal validation.</li>
+  <li><strong>Financial PhraseBank</strong> (<code>warwickai/financial_phrasebank_mirror</code>; Malo et al., 2014): 4,838 unique financial news sentences labeled as negative (0), neutral (1), or positive (2), stratified 70/15/15 into 3,386 training, 726 validation, and 726 test sentences.</li>
+  <li><strong>FiQA Sentiment</strong> (<code>vikrantburman/fiqa-sentiment-classification</code>; Maia et al., 2018): Official splits of 822 training, 117 validation, and 234 test items covering financial microblogs and headlines, with continuous sentiment scores mapped to negative (&lt;-0.1), neutral ([-0.1, 0.1]), and positive (&gt;0.1).</li>
+  <li><strong>US Equity News and Public Prices</strong> (<code>ic-fspml/stock_news_sentiment</code> and <code>yfinance</code>): 5,740 timestamped equity headlines across the top 30 liquid US tickers from January 2017 through June 2020 (855 unique signal days, of which 326 days have at least 6 active tickers), joined with 26,370 daily adjusted OHLCV price records.</li>
 </ul>
+<p>
+  To guarantee zero look-ahead bias, every UTC news timestamp is converted to <code>America/New_York</code>. Headlines published before 09:30 ET on a trading day are assigned to that day's opening bell (<code>Open[t]</code>), yielding tradable forward returns from <code>Open[t]</code> to <code>Close[t]</code> (1-day), <code>Close[t+2]</code> (3-day), and <code>Close[t+4]</code> (5-day). Any headline published at or after 09:30 ET, or on a weekend or holiday, is shifted strictly to the next valid trading day's open.
+</p>
 
-<h3>1.3 Diagnosis of the Six Challenges (C1–C6)</h3>
-<table>
-  <tr><th style="width:7%;">Code</th><th style="width:23%;">Challenge</th><th style="width:35%;">Manifestation in News Sentiment Signals</th><th style="width:35%;">Design Response in This Project</th></tr>
-  <tr><td><strong>C4</strong></td><td><strong>Low Signal-to-Noise (Dominant)</strong></td><td>Daily equity returns are dominated by noise; standard k-fold CV or hyperparameter tuning easily fabricates spurious backtest Sharpe.</td><td><strong>Purged Walk-Forward CV</strong> (5 folds, <code>purge_days=5</code>, <code>embargo_days=5</code>), <strong>Deflated Sharpe Ratio (DSR)</strong>, and honest simple baselines.</td></tr>
-  <tr><td><strong>C1</strong></td><td><strong>Imbalance &amp; Asymmetric Costs</strong></td><td><code>neutral</code> headlines dominate financial corpora; simultaneously, daily news-driven rebalancing creates ~89–120% daily turnover that destroys weak alpha.</td><td>Evaluate NLP via <strong>Macro-F1</strong> (not accuracy alone); evaluate trading across a <strong>0, 5, 10, 20 bps</strong> one-way transaction cost sensitivity grid.</td></tr>
-  <tr><td><strong>C2</strong></td><td><strong>Drift &amp; Adversaries</strong></td><td>Macro regimes (2018 selloff, 2020 COVID shock) shift news-return reactions; crowded signals decay; spoofed headlines pose adversarial risk.</td><td>Fold-by-fold walk-forward regime analysis (2018–2020) and controlled perturbation/negation stress tests.</td></tr>
-  <tr><td><strong>C3</strong></td><td><strong>Delayed &amp; Biased Labels</strong></td><td>Headlines published after <code>09:30 ET</code> or on weekends cannot be traded at that day's open; matching them to same-day returns causes look-ahead leakage.</td><td>Strict <code>America/New_York</code> market-calendar alignment mapping <code>&ge;09:30 ET</code> and holiday news to the <em>next</em> tradable <code>Open[t]</code>.</td></tr>
-  <tr><td><strong>C5</strong></td><td><strong>Explainability &amp; Fairness</strong></td><td>Portfolio managers and compliance require token-level auditability and checks against systematic brand or sector skew.</td><td>SHAP <code>LinearExplainer</code>, FinBERT leave-one-token-out attribution, ticker-invariance tests, and 30-ticker bias audit.</td></tr>
-  <tr><td><strong>C6</strong></td><td><strong>Latency &amp; Scale</strong></td><td>Alpha from breaking news decays rapidly; autoregressive LLMs are orders of magnitude slower than linear or encoder models.</td><td>Measure inference latency (<code>ms/sample</code>) across all four model families and implement deterministic logit-softmax caching for LLM scoring.</td></tr>
-</table>
-
-<h2>2. Data Pipeline &amp; Leakage-Free Simple Baselines</h2>
-<h3>2.1 Datasets and Strict Market-Hours Alignment</h3>
+<h2>3.2 Baseline and State-of-the-Art Models</h2>
+<p>
+  We evaluate three simple baselines alongside two modern neural approaches:
+</p>
 <ol>
-  <li><strong>Financial PhraseBank</strong> (<code>warwickai/financial_phrasebank_mirror</code>, Malo et al., 2014): 4,838 unique deduplicated financial sentences stratified 70/15/15 (<code>3,386 train / 726 val / 726 test</code>; <code>seed=42</code>) across <code>{0: negative, 1: neutral, 2: positive}</code>.</li>
-  <li><strong>FiQA Sentiment</strong> (<code>vikrantburman/fiqa-sentiment-classification</code>, Maia et al., 2018): Official splits (<code>822 train / 117 val / 234 test</code>) covering financial microblogs and headlines, mapping continuous sentiment scores (<code>&lt;-0.1</code> negative, <code>[-0.1, 0.1]</code> neutral, <code>&gt;0.1</code> positive).</li>
-  <li><strong>US Equity News &amp; Public Prices</strong> (<code>ic-fspml/stock_news_sentiment</code> + <code>yfinance</code>): 5,740 timestamped <code>EQUITY</code> headlines across the top 30 liquid US tickers (2017-01-01 to 2020-06-30; 855 unique signal days; 326 days with <code>&ge;6</code> active tickers) joined with 26,370 daily adjusted OHLCV rows. Every UTC timestamp is converted to <code>America/New_York</code>: pre-open news (<code>&lt;09:30 ET</code>) trades at that day's <code>Open[t]</code>, while intraday/post-close/weekend news trades strictly at the next trading session's <code>Open[t+1]</code>, yielding zero-leakage forward returns (<code>ret_1d</code>, <code>ret_3d</code>, <code>ret_5d</code>).</li>
+  <li><strong>Lexicon (LM):</strong> A Loughran-McDonald-inspired dictionary scorer with a two-token negation window.</li>
+  <li><strong>TF-IDF + Logistic Regression:</strong> 1–2 n-gram TF-IDF (<code>max_features=15,000</code>, sublinear TF) with class-balanced Logistic Regression (<code>C=1.0</code>), fit strictly inside training splits.</li>
+  <li><strong>5-Day Price Momentum (<code>mom_5d</code>):</strong> A non-NLP trading baseline ranking stocks by trailing 5-day close-to-close return prior to <code>Open[t]</code>.</li>
+  <li><strong>FinBERT (<code>ProsusAI/finbert</code>):</strong> Evaluated in batched inference mode, dynamically mapping <code>model.config.id2label</code> to canonical negative, neutral, and positive probabilities and computing continuous polarity as <code>P(positive) - P(negative)</code>.</li>
+  <li><strong>Zero-Shot LLM (<code>Qwen/Qwen2.5-0.5B-Instruct</code>):</strong> Prompted zero-shot to classify investor sentiment, extracting calibrated softmax probabilities over the <code>["Negative", "Neutral", "Positive"]</code> token logits in a single forward pass with deterministic on-disk SHA-256 caching.</li>
 </ol>
 
-<h3>2.2 Honest Simple Baselines</h3>
-<ul>
-  <li><strong>Lexicon (LM):</strong> Zero-training dictionary scorer inspired by Loughran &amp; McDonald (2011) with a 2-token negation window (<code>not</code>, <code>no</code>, <code>never</code>, <code>without</code>, <code>n't</code>).</li>
-  <li><strong>TF-IDF + Logistic Regression:</strong> 1–2 n-gram TF-IDF (<code>max_features=15,000</code>, sublinear TF) + class-balanced Logistic Regression (<code>C=1.0</code>, <code>seed=42</code>) fit strictly on training splits.</li>
-  <li><strong>5-Day Price Momentum (<code>mom_5d</code>):</strong> Trailing 5-day close-to-close return prior to <code>Open[t]</code> on the identical news-covered cross-section.</li>
-</ul>
-
-<h2>3. State-of-the-Art Models &amp; Purged Walk-Forward Backtest</h2>
+<h2>3.3 Long/Short Backtest and Purged Walk-Forward Protocol</h2>
 <p>
-  <strong>FinBERT (<code>ProsusAI/finbert</code>):</strong> Pretrained financial BERT encoder (Araci, 2019) evaluated in batched <code>eval()</code> mode with dynamic <code>model.config.id2label</code> mapping to canonical <code>[negative, neutral, positive]</code> probabilities and continuous polarity <code>P(pos) - P(neg)</code>.
+  Market signals are evaluated over 5 expanding purged walk-forward folds (513 total out-of-sample trading days, 246 active days with at least 6 covered tickers). Because CPU forward passes for the 0.5B LLM require roughly 0.7–0.8 seconds per headline, the LLM backtest is evaluated on the most recent 250 out-of-sample headlines (30 trading days, 18 active days) while all other models are evaluated across the full 513-day out-of-sample period.
 </p>
 <p>
-  <strong>Zero-Shot LLM (<code>Qwen/Qwen2.5-0.5B-Instruct</code>):</strong> Instruction-tuned causal LLM prompted zero-shot (<em>"Classify the investor sentiment of the financial text as Positive, Neutral, or Negative"</em>) using a single forward pass to extract calibrated softmax probabilities over <code>["Negative", "Neutral", "Positive"]</code> tokens (<code>temperature=0.0</code> / greedy), with SHA-256 on-disk caching.
-</p>
-<p>
-  <strong>Long/Short Portfolio Backtester:</strong> On each trading day with at least 6 covered tickers, stocks are ranked cross-sectionally by mean daily sentiment polarity. The portfolio goes long the top 20% (<code>+0.5</code> total weight) and short the bottom 20% (<code>-0.5</code> total weight; gross leverage <code>1.0</code>, dollar-neutral). Daily turnover <code>&Sigma;<sub>i</sub> |w<sub>t,i</sub> - w<sub>t-1,i</sub><sup>drifted</sup>|</code> is multiplied by one-way transaction costs (default <code>10 bps</code>). Validation uses 5 expanding <strong>Purged Walk-Forward</strong> folds (<code>513</code> out-of-sample days, <code>246</code> active days; Zero-Shot LLM evaluated on the final <code>n=250</code> OOS headlines covering <code>30</code> days / <code>18</code> active days due to CPU inference cost).
+  On each active day, tickers are ranked by their mean daily sentiment score. A dollar-neutral portfolio allocates +0.5 total weight equally across the top 20% (long leg) and -0.5 total weight equally across the bottom 20% (short leg), giving gross leverage of 1.0. Portfolio weights drift with realized daily returns, and daily turnover is charged at 10 bps per side by default (plus sensitivity checks at 0, 5, and 20 bps).
 </p>
 
-<h2>4. Experimental Results, Ablations &amp; Error Analysis</h2>
-<h3>4.1 NLP Sentiment Benchmarks &amp; Confusion Matrices</h3>
+<!-- ==================== 4. EXPERIMENTAL RESULTS ==================== -->
+<h1>4. Experimental Results and Discussion</h1>
+
+<h2>4.1 NLP Sentiment Classification Results</h2>
+<p>
+  Table 1 summarizes classification performance and CPU inference speed across Financial PhraseBank and FiQA. On formal financial sentences in Financial PhraseBank, FinBERT clearly leads with <strong>0.882 Macro-F1</strong> and <strong>89.0% accuracy</strong>, beating the TF-IDF + Logistic Regression baseline (0.736 Macro-F1) by 14.6 percentage points. In contrast, when evaluated out-of-domain on FiQA's noisier headlines and microblogs, FinBERT drops sharply to 0.481 Macro-F1—nearly identical to TF-IDF + LogReg (0.483)—while the Zero-Shot LLM (0.493 Macro-F1) slightly outperforms both.
+</p>
+
+<div class="table-caption">Table 1: NLP Benchmark Classification Performance and Inference Latency</div>
 <table>
   <tr><th>Dataset</th><th>Model</th><th class="num">Macro-F1</th><th class="num">Weighted-F1</th><th class="num">Accuracy</th><th class="num">Latency (ms/sample)</th></tr>
   <tr><td>FinancialPhraseBank</td><td>Lexicon (LM)</td><td class="num">0.557</td><td class="num">0.635</td><td class="num">66.9%</td><td class="num">0.04</td></tr>
@@ -151,106 +342,211 @@
   <tr><td>FiQA</td><td><strong>Zero-Shot LLM (Qwen2.5-0.5B)</strong></td><td class="num"><strong>0.493</strong></td><td class="num"><strong>0.556</strong></td><td class="num"><strong>57.3%</strong></td><td class="num">695.79</td></tr>
 </table>
 
+<p>
+  Figure 1 illustrates the three-way tradeoff between classification quality, portfolio profitability, and compute latency. While FinBERT is roughly 9&times; faster than the 0.5B Zero-Shot LLM (73–90 ms vs. 696–809 ms per headline on CPU), both neural models are orders of magnitude slower than TF-IDF + Logistic Regression (0.05–0.10 ms). Figure 2 breaks down per-class errors through normalized confusion matrices, showing that FinBERT's advantage on Financial PhraseBank comes from strong separation across all three classes, whereas on FiQA the TF-IDF model collapses heavily toward the neutral/positive classes while FinBERT and the Zero-Shot LLM preserve better recall on negative items.
+</p>
+
 <div class="figure-block">
   <img src="../results/figures/model_comparison_overview.png" alt="Model comparison overview">
-  <div class="caption"><strong>Figure 1 — End-to-End Tradeoffs Across Models:</strong> (A) FinBERT dominates formal Financial PhraseBank sentences (0.882 Macro-F1) but suffers a 0.401 Macro-F1 drop under domain shift to FiQA (0.481), where Zero-Shot LLM (0.493) slightly leads. (B) All 1-day strategies generate positive gross Sharpe before costs but turn sharply negative after 10 bps transaction costs. (C) CPU latency spans four orders of magnitude, from 0.02–0.10 ms (Lexicon/TF-IDF) to ~73–90 ms (FinBERT) and ~696–809 ms (Zero-Shot LLM).</div>
+  <div class="caption"><strong>Figure 1:</strong> Overview of model tradeoffs across (A) NLP Macro-F1 on Financial PhraseBank vs. FiQA, (B) 1-day long/short Sharpe ratio before and after 10 bps transaction costs, and (C) CPU inference latency on a logarithmic scale.</div>
 </div>
 
 <div class="figure-block">
   <img src="../results/figures/nlp_confusion_matrices.png" alt="Confusion matrices">
-  <div class="caption"><strong>Figure 2 — Normalized Confusion Matrices (Financial PhraseBank vs. FiQA):</strong> On Financial PhraseBank (top row), FinBERT achieves crisp diagonal accuracy across <code>neg</code>, <code>neu</code>, and <code>pos</code>, whereas Zero-Shot LLM over-predicts directional polarity on neutral sentences. On FiQA (bottom row), TF-IDF collapses toward the majority <code>pos</code>/<code>neu</code> classes while FinBERT and Zero-Shot LLM retain stronger recall on minority <code>neg</code> items.</div>
+  <div class="caption"><strong>Figure 2:</strong> Normalized confusion matrices for TF-IDF + LogReg, FinBERT, and Zero-Shot LLM on Financial PhraseBank (top row) and FiQA (bottom row).</div>
 </div>
 
-<h3>4.2 Purged Walk-Forward Backtest &amp; Transaction Cost Reality Check</h3>
-<table>
-  <tr><th>Model</th><th class="num">Rank IC</th><th class="num">ICIR</th><th class="num">Gross Ann. Ret</th><th class="num">Net Ann. Ret (10 bps)</th><th class="num">Gross Sharpe</th><th class="num">Net Sharpe (10 bps)</th><th class="num">DSR Prob</th><th class="num">Avg Turnover</th></tr>
-  <tr><td>Price Momentum (5d)</td><td class="num">+0.003</td><td class="num">0.12</td><td class="num">+1.16%</td><td class="num">-19.82%</td><td class="num">+0.044</td><td class="num">-0.756</td><td class="num">0.013</td><td class="num">83.2%</td></tr>
-  <tr><td>Lexicon (LM)</td><td class="num">+0.034</td><td class="num">1.39</td><td class="num">+6.92%</td><td class="num">-15.52%</td><td class="num">+0.504</td><td class="num">-1.132</td><td class="num">0.003</td><td class="num">89.1%</td></tr>
-  <tr><td><strong>TF-IDF + LogReg</strong></td><td class="num">+0.030</td><td class="num">1.17</td><td class="num"><strong>+11.48%</strong></td><td class="num"><strong>-11.77%</strong></td><td class="num"><strong>+0.783</strong></td><td class="num"><strong>-0.800</strong></td><td class="num">0.011</td><td class="num">92.3%</td></tr>
-  <tr><td>FinBERT</td><td class="num">+0.072</td><td class="num">2.86</td><td class="num">+6.07%</td><td class="num">-17.26%</td><td class="num">+0.368</td><td class="num">-1.046</td><td class="num">0.002</td><td class="num">92.6%</td></tr>
-  <tr><td>Zero-Shot LLM (n=250)</td><td class="num">+0.160</td><td class="num">6.61</td><td class="num">-0.72%</td><td class="num">-30.90%</td><td class="num">-0.053</td><td class="num">-2.272</td><td class="num">0.028</td><td class="num">119.8%</td></tr>
-</table>
-
+<h2>4.2 Purged Walk-Forward Market Signal and Portfolio Results</h2>
 <p>
-  <strong>Honest Negative Result:</strong> Although every NLP sentiment model beats 5-day price momentum on Rank IC (FinBERT reaches <code>+0.072</code>, ICIR <code>2.86</code>) and gross Sharpe (TF-IDF <code>+0.783</code>, Lexicon <code>+0.504</code>, FinBERT <code>+0.368</code>), <strong>none of the 1-day strategies survive realistic 10 bps transaction costs</strong>. Because news arrivals change daily, re-forming a 1-day long/short book incurs ~89–120% daily turnover, creating ~22–30% annualized cost drag that overwhelms gross alpha. Figures 3 and 4 visualize this divergence between gross and net equity curves and the steep decay of net Sharpe across 0, 5, 10, and 20 bps.
+  Table 2 presents the main out-of-sample backtest results at the default 1-day holding horizon and 10 bps one-way transaction cost. Every NLP model achieves a positive Spearman Rank IC and beats the 5-day price momentum baseline (+0.003 Rank IC, +0.044 gross Sharpe). FinBERT achieves a strong Rank IC of <strong>+0.072</strong> (ICIR 2.86), and TF-IDF + LogReg achieves the highest gross Sharpe of <strong>+0.783</strong> (+11.48% annualized gross return).
 </p>
+<p>
+  However, once realistic 10 bps transaction costs are deducted, <strong>every 1-day strategy turns negative</strong>: TF-IDF + LogReg drops to -0.800 net Sharpe, FinBERT drops to -1.046, and the Lexicon baseline drops to -1.132. Because daily news coverage rotates rapidly across tickers, daily portfolio turnover averages 89% to 120%, generating over 22% annualized cost drag that completely overwhelms the gross return edge. Deflated Sharpe probabilities remain between 0.002 and 0.028, confirming that 1-day daily-rebalanced news sentiment is not statistically viable after costs.
+</p>
+
+<div class="table-caption">Table 2: Purged Walk-Forward 1-Day Long/Short Backtest Summary (10 bps One-Way Costs)</div>
+<table>
+  <tr><th>Model</th><th class="num">Pearson IC</th><th class="num">Rank IC</th><th class="num">ICIR</th><th class="num">Gross Return</th><th class="num">Net Return</th><th class="num">Gross Sharpe</th><th class="num">Net Sharpe</th><th class="num">DSR Prob</th><th class="num">Max DD (Net)</th><th class="num">Turnover</th></tr>
+  <tr><td>Price Momentum (5d)</td><td class="num">-0.012</td><td class="num">+0.003</td><td class="num">0.12</td><td class="num">+1.16%</td><td class="num">-19.82%</td><td class="num">+0.044</td><td class="num">-0.756</td><td class="num">0.013</td><td class="num">-52.6%</td><td class="num">83.2%</td></tr>
+  <tr><td>Lexicon (LM)</td><td class="num">+0.026</td><td class="num">+0.034</td><td class="num">1.39</td><td class="num">+6.92%</td><td class="num">-15.52%</td><td class="num">+0.504</td><td class="num">-1.132</td><td class="num">0.003</td><td class="num">-42.4%</td><td class="num">89.1%</td></tr>
+  <tr><td><strong>TF-IDF + LogReg</strong></td><td class="num">+0.022</td><td class="num">+0.030</td><td class="num">1.17</td><td class="num"><strong>+11.48%</strong></td><td class="num"><strong>-11.77%</strong></td><td class="num"><strong>+0.783</strong></td><td class="num"><strong>-0.800</strong></td><td class="num">0.011</td><td class="num">-34.0%</td><td class="num">92.3%</td></tr>
+  <tr><td>FinBERT</td><td class="num">+0.036</td><td class="num">+0.072</td><td class="num">2.86</td><td class="num">+6.07%</td><td class="num">-17.26%</td><td class="num">+0.368</td><td class="num">-1.046</td><td class="num">0.002</td><td class="num">-39.7%</td><td class="num">92.6%</td></tr>
+  <tr><td>Zero-Shot LLM (n=250)</td><td class="num">+0.156</td><td class="num">+0.160</td><td class="num">6.61</td><td class="num">-0.72%</td><td class="num">-30.90%</td><td class="num">-0.053</td><td class="num">-2.272</td><td class="num">0.028</td><td class="num">-7.3%</td><td class="num">119.8%</td></tr>
+</table>
 
 <div class="figure-block">
   <img src="../results/figures/equity_curves_after_costs.png" alt="Equity curves">
-  <div class="caption"><strong>Figure 3 — Purged Walk-Forward Equity Curves (Gross vs. Net 10 bps):</strong> FinBERT (dashed) and TF-IDF accumulate positive gross returns before costs, but after 10 bps one-way transaction costs all 1-day strategies trend downward monotonically due to daily portfolio turnover.</div>
+  <div class="caption"><strong>Figure 3:</strong> Cumulative growth of $1.00 across the purged walk-forward out-of-sample window. FinBERT before costs (dashed) and TF-IDF before costs generate positive returns, whereas all 1-day strategies decline steadily after 10 bps transaction costs.</div>
 </div>
+
+<h2>4.3 Transaction Cost Sensitivity and Holding-Horizon Ablations</h2>
+<p>
+  To quantify how sensitive each strategy is to execution friction, Table 3 and Figure 4 report net Sharpe across 0, 5, 10, and 20 bps one-way costs. At 5 bps (representative of ultra-low institutional dark-pool or electronic execution), TF-IDF + LogReg sits right at breakeven (-0.010 net Sharpe), while FinBERT (-0.340) and Lexicon (-0.314) are already negative. Above 5 bps, transaction costs dominate every 1-day strategy.
+</p>
+
+<div class="table-caption">Table 3: Transaction Cost Sensitivity (Net Annualized Sharpe Ratio)</div>
+<table>
+  <tr><th>Model</th><th class="num">0 bps (Gross)</th><th class="num">5 bps</th><th class="num">10 bps (Default)</th><th class="num">20 bps</th></tr>
+  <tr><td>Price Momentum (5d)</td><td class="num">+0.044</td><td class="num">-0.356</td><td class="num">-0.756</td><td class="num">-1.553</td></tr>
+  <tr><td>Lexicon (LM)</td><td class="num">+0.504</td><td class="num">-0.314</td><td class="num">-1.132</td><td class="num">-2.751</td></tr>
+  <tr><td>TF-IDF + LogReg</td><td class="num">+0.783</td><td class="num">-0.010</td><td class="num">-0.800</td><td class="num">-2.352</td></tr>
+  <tr><td>FinBERT</td><td class="num">+0.368</td><td class="num">-0.340</td><td class="num">-1.046</td><td class="num">-2.444</td></tr>
+  <tr><td>Zero-Shot LLM (n=250)</td><td class="num">-0.053</td><td class="num">-1.172</td><td class="num">-2.272</td><td class="num">-4.389</td></tr>
+</table>
 
 <div class="figure-block">
   <img src="../results/figures/cost_sensitivity.png" alt="Cost sensitivity">
-  <div class="caption"><strong>Figure 4 — Transaction Cost Sensitivity (0 to 20 bps):</strong> At 5 bps, TF-IDF + LogReg sits right at breakeven (-0.010 net Sharpe) while FinBERT is -0.340. Above 5 bps, every 1-day news strategy turns sharply negative, highlighting Challenge C1 (cost asymmetry).</div>
+  <div class="caption"><strong>Figure 4:</strong> Annualized net Sharpe ratio as a function of one-way transaction cost (0 to 20 bps), showing rapid alpha erosion above 5 bps.</div>
 </div>
 
-<h3>4.3 Walk-Forward Regime Stability &amp; Holding-Horizon Ablation</h3>
 <p>
-  To diagnose <strong>Challenge C2 (regime drift)</strong>, Table 4 reports fold-by-fold performance across the 5 purged walk-forward windows (2018–2020). Performance varies sharply across regimes: TF-IDF leads during 2018–mid-2019 (+1.517 net Sharpe in Fold 1; +0.519 in Fold 3), FinBERT achieves its highest Rank IC (+0.132, ICIR 5.27) in Fold 4 (late 2019), and during the COVID-19 shock (Fold 5, Jan–Jun 2020) the Lexicon (+1.373 net Sharpe) and FinBERT (+1.258 gross Sharpe) adapt far better than TF-IDF (+0.015 gross Sharpe).
+  Table 4 and Figure 5B evaluate whether holding positions for 3 or 5 trading days allows price drift to outpace fixed transaction costs. Extending the holding horizon produces a clear improvement: at <strong>3 days</strong>, TF-IDF + LogReg achieves a positive net Sharpe of <strong>+0.420</strong> (Rank IC +0.067, DSR prob 0.277), and at <strong>5 days</strong>, FinBERT achieves a positive net Sharpe of <strong>+0.273</strong> (gross Sharpe +0.767, DSR prob 0.211) while 5-day price momentum falls to -1.334. Even so, Deflated Sharpe probabilities remain below 0.30 across all configurations, reinforcing Challenge C4.
 </p>
+
+<div class="table-caption">Table 4: Holding-Horizon Ablation at 10 bps One-Way Transaction Costs</div>
 <table>
-  <tr><th>Fold</th><th>Test Window</th><th>Model</th><th class="num">Active Days</th><th class="num">Rank IC</th><th class="num">Gross Sharpe</th><th class="num">Net Sharpe (10 bps)</th><th class="num">Max DD (Net)</th></tr>
-  <tr><td>1</td><td>2018-05-23 to 2018-10-17</td><td>TF-IDF + LogReg / FinBERT</td><td class="num">19</td><td class="num">+0.133 / +0.056</td><td class="num">+2.670 / -0.891</td><td class="num">+1.517 / -1.989</td><td class="num">-2.4% / -8.0%</td></tr>
-  <tr><td>2</td><td>2018-10-18 to 2019-03-21</td><td>TF-IDF + LogReg / FinBERT</td><td class="num">35</td><td class="num">+0.042 / +0.021</td><td class="num">+1.166 / -0.286</td><td class="num">-0.318 / -1.340</td><td class="num">-7.7% / -11.3%</td></tr>
-  <tr><td>3</td><td>2019-03-22 to 2019-08-15</td><td>TF-IDF + LogReg / FinBERT</td><td class="num">46</td><td class="num">+0.055 / +0.092</td><td class="num">+1.931 / -0.244</td><td class="num">+0.519 / -1.841</td><td class="num">-6.1% / -14.6%</td></tr>
-  <tr><td>4</td><td>2019-08-16 to 2020-01-10</td><td>TF-IDF + LogReg / FinBERT</td><td class="num">63</td><td class="num">+0.016 / +0.132</td><td class="num">-0.434 / +0.871</td><td class="num">-2.784 / -1.000</td><td class="num">-15.5% / -11.1%</td></tr>
+  <tr><th>Horizon</th><th>Model</th><th class="num">Rank IC</th><th class="num">Gross Sharpe</th><th class="num">Net Sharpe (10 bps)</th><th class="num">DSR Prob</th><th class="num">Max DD (Net)</th></tr>
+  <tr><td>1-day</td><td>Price Momentum (5d)</td><td class="num">+0.003</td><td class="num">+0.044</td><td class="num">-0.756</td><td class="num">0.013</td><td class="num">-52.6%</td></tr>
+  <tr><td>1-day</td><td>Lexicon (LM)</td><td class="num">+0.034</td><td class="num">+0.504</td><td class="num">-1.132</td><td class="num">0.003</td><td class="num">-42.4%</td></tr>
+  <tr><td>1-day</td><td>TF-IDF + LogReg</td><td class="num">+0.030</td><td class="num">+0.783</td><td class="num">-0.800</td><td class="num">0.011</td><td class="num">-34.0%</td></tr>
+  <tr><td>1-day</td><td>FinBERT</td><td class="num">+0.072</td><td class="num">+0.368</td><td class="num">-1.046</td><td class="num">0.002</td><td class="num">-39.7%</td></tr>
+  <tr><td>3-day</td><td>Price Momentum (5d)</td><td class="num">-0.063</td><td class="num">-1.566</td><td class="num">-1.959</td><td class="num">0.000</td><td class="num">-92.0%</td></tr>
+  <tr><td>3-day</td><td>Lexicon (LM)</td><td class="num">+0.044</td><td class="num">+0.794</td><td class="num">+0.090</td><td class="num">0.143</td><td class="num">-33.3%</td></tr>
+  <tr><td>3-day</td><td><strong>TF-IDF + LogReg</strong></td><td class="num"><strong>+0.067</strong></td><td class="num"><strong>+1.099</strong></td><td class="num"><strong>+0.420</strong></td><td class="num"><strong>0.277</strong></td><td class="num">-37.6%</td></tr>
+  <tr><td>3-day</td><td>FinBERT</td><td class="num">+0.017</td><td class="num">+0.495</td><td class="num">-0.114</td><td class="num">0.087</td><td class="num">-46.6%</td></tr>
+  <tr><td>5-day</td><td>Price Momentum (5d)</td><td class="num">-0.016</td><td class="num">-1.081</td><td class="num">-1.334</td><td class="num">0.000</td><td class="num">-97.4%</td></tr>
+  <tr><td>5-day</td><td>Lexicon (LM)</td><td class="num">+0.019</td><td class="num">+0.081</td><td class="num">-0.489</td><td class="num">0.030</td><td class="num">-57.0%</td></tr>
+  <tr><td>5-day</td><td>TF-IDF + LogReg</td><td class="num">+0.035</td><td class="num">+0.602</td><td class="num">+0.124</td><td class="num">0.159</td><td class="num">-44.5%</td></tr>
+  <tr><td>5-day</td><td><strong>FinBERT</strong></td><td class="num">+0.000</td><td class="num"><strong>+0.767</strong></td><td class="num"><strong>+0.273</strong></td><td class="num"><strong>0.211</strong></td><td class="num">-51.0%</td></tr>
+</table>
+
+<h2>4.4 Regime Drift Across Walk-Forward Folds</h2>
+<p>
+  Table 5 reports fold-by-fold performance across the five purged walk-forward periods from May 2018 to June 2020. Substantial regime instability (Challenge C2) is evident: TF-IDF + LogReg performs strongly in Fold 1 (+1.517 net Sharpe) and Fold 3 (+0.519 net Sharpe) but drops to -2.784 in Fold 4. Conversely, FinBERT achieves its highest Rank IC (+0.132, ICIR 5.27) in Fold 4 and +1.258 gross Sharpe during the COVID-19 market shock in Fold 5, where the Lexicon model also spikes to +1.373 net Sharpe.
+</p>
+
+<div class="table-caption">Table 5: Fold-by-Fold Purged Walk-Forward Performance (1-Day Horizon, 10 bps Costs)</div>
+<table>
+  <tr><th>Fold</th><th>Test Window</th><th>Model</th><th class="num">Active Days</th><th class="num">Rank IC</th><th class="num">Gross Sharpe</th><th class="num">Net Sharpe</th><th class="num">Max DD (Net)</th></tr>
+  <tr><td>1</td><td>2018-05-23 to 2018-10-17</td><td>Lexicon / TF-IDF / FinBERT</td><td class="num">18–19</td><td class="num">+0.005 / +0.133 / +0.056</td><td class="num">-2.337 / +2.670 / -0.891</td><td class="num">-3.274 / +1.517 / -1.989</td><td class="num">-10.9% / -2.4% / -8.0%</td></tr>
+  <tr><td>2</td><td>2018-10-18 to 2019-03-21</td><td>Lexicon / TF-IDF / FinBERT</td><td class="num">33–35</td><td class="num">+0.054 / +0.042 / +0.021</td><td class="num">+0.587 / +1.166 / -0.286</td><td class="num">-0.830 / -0.318 / -1.340</td><td class="num">-10.8% / -7.7% / -11.3%</td></tr>
+  <tr><td>3</td><td>2019-03-22 to 2019-08-15</td><td>Lexicon / TF-IDF / FinBERT</td><td class="num">46</td><td class="num">+0.047 / +0.055 / +0.092</td><td class="num">-0.819 / +1.931 / -0.244</td><td class="num">-2.710 / +0.519 / -1.841</td><td class="num">-13.0% / -6.1% / -14.6%</td></tr>
+  <tr><td>4</td><td>2019-08-16 to 2020-01-10</td><td>Lexicon / TF-IDF / FinBERT</td><td class="num">60–63</td><td class="num">-0.015 / +0.016 / +0.132</td><td class="num">-0.795 / -0.434 / +0.871</td><td class="num">-3.026 / -2.784 / -1.000</td><td class="num">-15.2% / -15.5% / -11.1%</td></tr>
   <tr><td>5</td><td>2020-01-13 to 2020-06-12</td><td>Lexicon / TF-IDF / FinBERT</td><td class="num">80–83</td><td class="num">+0.062 / -0.001 / +0.042</td><td class="num">+3.114 / +0.015 / +1.258</td><td class="num">+1.373 / -1.673 / -0.293</td><td class="num">-9.6% / -20.9% / -16.0%</td></tr>
 </table>
 
+<h2>4.5 Qualitative Error Analysis</h2>
 <p>
-  Extending the holding horizon from 1 day to 3 and 5 days (Figure 5B) allows gross price drift to accumulate relative to fixed transaction costs: at <strong>3 days</strong>, TF-IDF + LogReg reaches <strong>+0.420 net Sharpe</strong> (Rank IC +0.067, DSR prob 0.277), and at <strong>5 days</strong>, FinBERT reaches <strong>+0.273 net Sharpe</strong> (gross +0.767, DSR prob 0.211) compared to -1.334 for 5-day momentum. Yet all DSR probabilities remain below 0.30, confirming Challenge C4.
+  Table 6 lists representative examples from <code>results/metrics/error_analysis_examples.csv</code>. Three failure patterns stand out. First, on accounting statements describing fair-value neutrality (<em>"the transaction would not affect its financial results"</em>), TF-IDF and FinBERT recognize the neutral outcome, whereas the small 0.5B Zero-Shot LLM over-reacts to monetary figures and predicts negative. Second, on factual revenue reports without directional adjectives (<em>"reported net sales of approximately EUR 6mn"</em>), the Zero-Shot LLM frequently assigns spurious negative polarity. Third, in live equity news, headlines that are already priced in before <code>Open[t]</code> generate positive Rank IC but insufficient residual drift to cover 10 bps trading fees.
 </p>
 
-<h3>4.4 Qualitative Error Analysis</h3>
-<p>
-  Inspecting misclassifications in <code>results/metrics/error_analysis_examples.csv</code> reveals three recurring failure modes: (1) <strong>Accounting &amp; fair-value neutrality:</strong> in <em>"CapMan said the deal's effect on its cash flow for 2009 totals EUR3.4m, but the transaction would not affect its financial results..."</em>, TF-IDF and FinBERT correctly predict <code>neutral</code> while Zero-Shot LLM (0.5B) misclassifies it as <code>negative</code>; (2) <strong>Numeric-only factual statements:</strong> in <em>"In 2009, it reported net sales of approximately EUR 6mn"</em>, Zero-Shot LLM hallucinates negative tone; and (3) <strong>Priced-in / stale news:</strong> headlines with clear sentiment polarity yield positive Rank IC (+0.072) whose intraday move is already partially priced in by <code>Open[t]</code>, leaving insufficient margin to pay 10 bps costs.
-</p>
+<div class="table-caption">Table 6: Representative Qualitative Error Analysis Examples (Financial PhraseBank)</div>
+<table>
+  <tr><th style="width:52%;">Sentence</th><th>True</th><th>TF-IDF</th><th>FinBERT</th><th>Zero-Shot LLM</th></tr>
+  <tr><td>Net sales decreased to EUR 91.6 mn from EUR 109mn in the corresponding period in 2005.</td><td>negative</td><td>negative</td><td>negative</td><td><strong>positive</strong></td></tr>
+  <tr><td>CapMan said the deal's effect on its cash flow totals EUR3.4m, but the transaction would not affect its financial results...</td><td>neutral</td><td>neutral</td><td>neutral</td><td><strong>negative</strong></td></tr>
+  <tr><td>The new policy was also aimed at making the companies more profitable and competitive.</td><td>positive</td><td>positive</td><td>positive</td><td><strong>neutral</strong></td></tr>
+  <tr><td>It posted a turnover of 4.5 mln euro $6.1 mln and an operating profit of 1.5 mln euro $2.0 mln for 2006.</td><td>neutral</td><td>neutral</td><td>neutral</td><td><strong>positive</strong></td></tr>
+  <tr><td>In 2009, it reported net sales of approximately EUR 6mn.</td><td>neutral</td><td>neutral</td><td>neutral</td><td><strong>negative</strong></td></tr>
+</table>
 
-<h2>5. Responsible-AI Audit &amp; Failure Governance</h2>
+<!-- ==================== 5. RESPONSIBLE-AI ==================== -->
+<h1>5. Responsible-AI Evaluation and Governance</h1>
+
+<h2>5.1 Global and Local Explainability (SHAP and Token Occlusion)</h2>
 <p>
-  To understand <strong>why</strong> each model predicts what it does—and where simple linear baselines break down relative to FinBERT—we combined global SHAP attribution, token-level leave-one-out occlusion, a 5-case perturbation suite, and a 30-ticker bias audit (Figures 5 and 6).
+  To understand how the models arrive at their predictions, we apply SHAP <code>LinearExplainer</code> to TF-IDF + Logistic Regression and leave-one-token-out occlusion to FinBERT. As shown in Figure 5A, TF-IDF captures genuine financial polarity words such as <code>decreased</code>, <code>fell</code>, <code>increase</code>, and <code>down</code>, but it also assigns noticeable weight to generic stopwords (<code>for</code>, <code>an</code>, <code>that</code>, <code>to</code>) that correlate spuriously with training labels. By contrast, Figure 5B and Figure 6 show that FinBERT concentrates polarity on causal financial verbs and guidance modifiers—specifically <code>cut</code>, <code>weak</code>, <code>demand</code>, and <code>but</code> in mixed guidance, and <code>surged</code> and <code>raised</code> in positive guidance.
 </p>
 
 <div class="figure-block">
   <img src="../results/figures/explainability_comparison.png" alt="Explainability comparison">
-  <div class="caption"><strong>Figure 5 — Explainability &amp; Robustness Comparison (TF-IDF vs. FinBERT):</strong> (A) SHAP <code>LinearExplainer</code> shows TF-IDF relies on genuine polarity terms (<code>decreased</code>, <code>fell</code>, <code>increase</code>, <code>down</code>) but also picks up corpus stopwords (<code>for</code>, <code>an</code>, <code>that</code>). (B) On mixed guidance (<em>"Management beat Q3 EPS estimates, but cut full-year outlook amid weak demand"</em>), FinBERT's polarity is driven causally by <code>cut</code>, <code>weak</code>, <code>demand</code>, and <code>but</code>. (C) On controlled perturbation tests, FinBERT passes <strong>5/5</strong> (flipping <code>+0.924 &rarr; -0.963</code> under negation and remaining invariant under ticker swaps <code>|&Delta;|&lt;0.008</code>), whereas TF-IDF fails <code>double_negation</code> because bag-of-ngrams cannot resolve syntactic scope.</div>
+  <div class="caption"><strong>Figure 5:</strong> (A) Top global SHAP polarity drivers for TF-IDF + LogReg, (B) FinBERT vs. TF-IDF token-level occlusion on a mixed-guidance headline, and (C) score changes across five controlled perturbation stress tests.</div>
 </div>
 
 <div class="figure-block">
-  <img src="../results/figures/ticker_bias_and_horizon.png" alt="Ticker bias and horizon">
-  <div class="caption"><strong>Figure 6 — Ticker Bias Audit &amp; Holding-Horizon Ablation:</strong> (A) Across 2017–2020 headlines, FinBERT assigns systematically higher mean sentiment to healthcare issuers (<code>MRK +0.289</code>, <code>GILD +0.213</code>, <code>PFE +0.208</code> due to clinical/FDA approval news) and lower mean sentiment to retail/banking (<code>M -0.214</code>, <code>WFC -0.125</code>), requiring sector-neutralization in production. (B) Extending holding horizon from 1 day to 3–5 days partially offsets 10 bps cost drag.</div>
+  <img src="../results/figures/responsible_ai_attributions.png" alt="FinBERT attributions">
+  <div class="caption"><strong>Figure 6:</strong> Detailed FinBERT leave-one-token-out polarity attributions on positive guidance (left) and negative outlook revision (right).</div>
 </div>
 
+<h2>5.2 Perturbation Robustness and Ticker Bias Audit</h2>
+<p>
+  Table 7 summarizes our five-case controlled perturbation suite. FinBERT passes all <strong>5/5</strong> tests: flipping positive earnings into a miss shifts its score from +0.924 to -0.963, adding a guidance cut drops its score from +0.932 to -0.928, negating an irregularity claim raises its score from -0.928 to -0.295, and swapping ticker names (<code>AAPL</code> vs. <code>JPM</code>, <code>NVDA</code> vs. <code>INTC</code>) changes its score by less than 0.008. TF-IDF + LogReg passes 4/5 tests but fails <code>double_negation</code> (+0.125 &rarr; -0.008) because unigram/bigram features cannot resolve syntactic negation scope.
+</p>
+
+<div class="table-caption">Table 7: Controlled Perturbation and Ticker-Invariance Stress Tests</div>
 <table>
-  <tr><th>Perturbation Test</th><th>Expected</th><th class="num">FinBERT Orig &rarr; Pert (&Delta;)</th><th>FinBERT</th><th class="num">TF-IDF Orig &rarr; Pert (&Delta;)</th><th>TF-IDF</th></tr>
-  <tr><td><code>negation_flip</code></td><td>Drop</td><td class="num">+0.924 &rarr; -0.963 (-1.888)</td><td><strong>PASS</strong></td><td class="num">+0.521 &rarr; +0.302 (-0.219)</td><td>PASS</td></tr>
-  <tr><td><code>mixed_guidance_nuance</code></td><td>Drop</td><td class="num">+0.932 &rarr; -0.928 (-1.861)</td><td><strong>PASS</strong></td><td class="num">+0.576 &rarr; +0.144 (-0.432)</td><td>PASS</td></tr>
-  <tr><td><code>double_negation</code></td><td>Rise</td><td class="num">-0.928 &rarr; -0.295 (+0.633)</td><td><strong>PASS</strong></td><td class="num">+0.125 &rarr; -0.008 (-0.132)</td><td><strong>FAIL</strong></td></tr>
-  <tr><td><code>ticker_invariance_tech_vs_bank</code></td><td>Invariant</td><td class="num">-0.966 &rarr; -0.964 (+0.002)</td><td><strong>PASS</strong></td><td class="num">-0.302 &rarr; -0.231 (+0.071)</td><td>PASS</td></tr>
-  <tr><td><code>ticker_invariance_positive</code></td><td>Invariant</td><td class="num">+0.913 &rarr; +0.905 (-0.008)</td><td><strong>PASS</strong></td><td class="num">+0.364 &rarr; +0.364 (+0.000)</td><td>PASS</td></tr>
+  <tr><th>Test Case</th><th>Expected</th><th class="num">FinBERT (Orig &rarr; Pert, &Delta;)</th><th>FinBERT</th><th class="num">TF-IDF (Orig &rarr; Pert, &Delta;)</th><th>TF-IDF</th></tr>
+  <tr><td><code>negation_flip</code></td><td>Drop (&lt;-0.20)</td><td class="num">+0.924 &rarr; -0.963 (-1.888)</td><td><strong>PASS</strong></td><td class="num">+0.521 &rarr; +0.302 (-0.219)</td><td>PASS</td></tr>
+  <tr><td><code>mixed_guidance_nuance</code></td><td>Drop (&lt;-0.20)</td><td class="num">+0.932 &rarr; -0.928 (-1.861)</td><td><strong>PASS</strong></td><td class="num">+0.576 &rarr; +0.144 (-0.432)</td><td>PASS</td></tr>
+  <tr><td><code>double_negation</code></td><td>Rise (&gt;+0.20)</td><td class="num">-0.928 &rarr; -0.295 (+0.633)</td><td><strong>PASS</strong></td><td class="num">+0.125 &rarr; -0.008 (-0.132)</td><td><strong>FAIL</strong></td></tr>
+  <tr><td><code>ticker_invariance_tech_vs_bank</code></td><td>Invariant (|&Delta;|&lt;0.15)</td><td class="num">-0.966 &rarr; -0.964 (+0.002)</td><td><strong>PASS</strong></td><td class="num">-0.302 &rarr; -0.231 (+0.071)</td><td>PASS</td></tr>
+  <tr><td><code>ticker_invariance_positive</code></td><td>Invariant (|&Delta;|&lt;0.15)</td><td class="num">+0.913 &rarr; +0.905 (-0.008)</td><td><strong>PASS</strong></td><td class="num">+0.364 &rarr; +0.364 (+0.000)</td><td>PASS</td></tr>
 </table>
 
-<div class="callout">
-  <strong>Failure Governance — How could this model fail, who would notice, and what happens then?</strong><br>
-  <strong>1. How it could fail:</strong> Macro regime shifts (e.g., positive growth headlines causing rate-hike selloffs), adversarial or spoofed headlines, or excessive portfolio turnover eroding gross edge.<br>
-  <strong>2. Who would notice:</strong> The execution desk, portfolio risk team, and compliance officers monitoring rolling 20-day Rank IC decay, realized slippage vs. modeled bps, sector concentration, and drawdown limits.<br>
-  <strong>3. What happens then:</strong> An automated exposure kill-switch flattens net/gross positions, trading reverts to a low-turnover benchmark, and risk/compliance audit recent token-level attributions and news-source provenance before any model retraining or redeployment.
+<p>
+  Auditing mean FinBERT sentiment across the 30 equities (Table 8 and Figure 7A) reveals clear sector-level skew: pharmaceutical and healthcare issuers such as <code>MRK</code> (+0.289), <code>GILD</code> (+0.213), and <code>PFE</code> (+0.208) carry systematically positive mean polarity due to clinical-trial and FDA approval headlines, whereas traditional retail and banking tickers such as <code>M</code> (-0.214) and <code>WFC</code> (-0.125) skew negative. Without sector-neutralization, a simple cross-sectional ranking would take unintended sector bets.
+</p>
+
+<div class="table-caption">Table 8: Cross-Ticker FinBERT Sentiment Bias Audit (Top 5 Positive vs. Bottom 5 Negative)</div>
+<table>
+  <tr><th>Top 5 Positive Tickers</th><th class="num">Headlines</th><th class="num">Mean Score</th><th class="num">Std Dev</th><th>Bottom 5 Negative Tickers</th><th class="num">Headlines</th><th class="num">Mean Score</th><th class="num">Std Dev</th></tr>
+  <tr><td><code>MRK</code> (Merck)</td><td class="num">150</td><td class="num">+0.289</td><td class="num">0.561</td><td><code>AVGO</code> (Broadcom)</td><td class="num">96</td><td class="num">-0.092</td><td class="num">0.682</td></tr>
+  <tr><td><code>GILD</code> (Gilead)</td><td class="num">132</td><td class="num">+0.213</td><td class="num">0.580</td><td><code>CMCSA</code> (Comcast)</td><td class="num">82</td><td class="num">-0.103</td><td class="num">0.604</td></tr>
+  <tr><td><code>PFE</code> (Pfizer)</td><td class="num">116</td><td class="num">+0.208</td><td class="num">0.549</td><td><code>MCD</code> (McDonald's)</td><td class="num">102</td><td class="num">-0.105</td><td class="num">0.598</td></tr>
+  <tr><td><code>CRM</code> (Salesforce)</td><td class="num">90</td><td class="num">+0.178</td><td class="num">0.653</td><td><code>WFC</code> (Wells Fargo)</td><td class="num">105</td><td class="num">-0.125</td><td class="num">0.614</td></tr>
+  <tr><td><code>CMG</code> (Chipotle)</td><td class="num">90</td><td class="num">+0.178</td><td class="num">0.623</td><td><code>M</code> (Macy's)</td><td class="num">89</td><td class="num">-0.214</td><td class="num">0.638</td></tr>
+</table>
+
+<div class="figure-block">
+  <img src="../results/figures/ticker_bias_and_horizon.png" alt="Ticker bias and horizon">
+  <div class="caption"><strong>Figure 7:</strong> (A) Mean FinBERT polarity across the most positive and most negative tickers in the 30-stock universe, and (B) net Sharpe ratio at 10 bps across 1-day, 3-day, and 5-day holding horizons.</div>
 </div>
 
-<h2>6. Model Card &amp; Academic Integrity</h2>
-<div class="model-card">
-  <strong>Model Card — News Sentiment Signal Suite (Baseline, FinBERT, Zero-Shot LLM)</strong>
-  <ul>
-    <li><strong>Intended Use:</strong> Research evaluation of cross-sectional equity news sentiment signals; <em>not</em> approved for autonomous live capital deployment without sector-neutralization, turnover throttling, and execution-desk risk limits.</li>
-    <li><strong>Data:</strong> Financial PhraseBank (4,838 sentences), FiQA (1,173 items), <code>ic-fspml/stock_news_sentiment</code> (5,740 US equity headlines, 2017–2020), and <code>yfinance</code> daily OHLCV prices.</li>
-    <li><strong>Evaluation Metrics:</strong> NLP Macro-F1 &amp; latency (<code>ms/sample</code>); Signal Pearson/Rank IC &amp; ICIR; Portfolio Gross/Net Sharpe (after 10 bps costs), Max Drawdown, and Deflated Sharpe Ratio.</li>
-    <li><strong>Limitations:</strong> Zero-Shot LLM constrained to a 0.5B-parameter model on CPU; 30-ticker large-cap universe; short-borrow availability and intraday market impact not modeled.</li>
-    <li><strong>Ethical Considerations:</strong> Susceptibility to sector skew (healthcare vs. retail/financials) and coordinated headline manipulation; requires human-in-the-loop risk oversight.</li>
-  </ul>
-  <strong>Citations:</strong> Malo et al. (2014) <em>JASIST</em> (Financial PhraseBank); Maia et al. (2018) <em>WWW'18</em> (FiQA); Araci (2019) <em>arXiv:1908.10063</em> (FinBERT); Loughran &amp; McDonald (2011) <em>J. Finance</em>; L&oacute;pez de Prado (2018) <em>Advances in Financial Machine Learning</em>; HuggingFace <code>transformers</code>/<code>datasets</code>; <code>yfinance</code>.<br>
-  <strong>AI Coding Assistant Disclosure:</strong> An AI coding assistant (Antigravity) was used to scaffold the Python modules, resolve Windows environment/path issues, implement the purged walk-forward backtester and Responsible-AI checks, and format this report. All code, experiment runs, and numerical tables were verified directly on local outputs.
+<h2>5.3 Failure Modes, Detection, and Governance Response</h2>
+<p>
+  <strong>How could this model fail?</strong> First, macroeconomic regime shifts (such as an environment where strong economic or corporate news triggers interest-rate fears and equity selloffs) can invert the relationship between headline tone and returns. Second, adversarial or spoofed headlines injected into social feeds can mislead automated scoring. Third, elevated daily turnover can quietly bleed capital through execution slippage even when Rank IC remains positive.
+</p>
+<p>
+  <strong>Who would notice, and what happens then?</strong> Portfolio managers, the execution desk, and risk/compliance teams monitor rolling 20-day Rank IC, realized slippage versus modeled bps, sector exposure limits, and drawdown thresholds. When a drawdown or IC-decay breach triggers, an automated exposure kill-switch flattens positions, trading falls back to a low-turnover benchmark, and compliance audits recent token attributions and news-source provenance before any retraining or redeployment.
+</p>
+
+<!-- ==================== 6. MODEL CARD ==================== -->
+<h1>6. Model Card</h1>
+<div class="model-card-box">
+  <p><strong>Model Suite:</strong> Lexicon (LM), TF-IDF + Logistic Regression, <code>ProsusAI/finbert</code>, and Zero-Shot <code>Qwen/Qwen2.5-0.5B-Instruct</code>.</p>
+  <p><strong>Intended Use:</strong> Academic and quantitative research evaluating cross-sectional equity sentiment signals. Not approved for autonomous live capital allocation without sector-neutralization, turnover throttling, and human risk oversight.</p>
+  <p><strong>Training &amp; Evaluation Data:</strong> Financial PhraseBank (4,838 sentences), FiQA Sentiment (1,173 items), <code>ic-fspml/stock_news_sentiment</code> (5,740 US equity headlines, 2017–2020), and <code>yfinance</code> adjusted daily OHLCV prices.</p>
+  <p><strong>Metrics:</strong> Macro-F1, inference latency (ms/sample), Pearson/Rank IC, ICIR, Gross and Net Annualized Sharpe (10 bps default), Maximum Drawdown, Average Daily Turnover, and Deflated Sharpe Ratio.</p>
+  <p><strong>Limitations:</strong> Zero-Shot LLM evaluation was constrained to a 0.5B-parameter model on CPU (with market evaluation capped at the most recent 250 out-of-sample headlines). Universe is restricted to 30 large-cap US tickers, and short-borrow fees or intraday market impact are not explicitly modeled.</p>
+  <p><strong>Ethical Considerations:</strong> Potential sector skew (e.g., healthcare vs. retail/financials) and susceptibility to headline manipulation require strict source filtering and human-in-the-loop governance.</p>
 </div>
+
+<!-- ==================== 7. CONCLUSION ==================== -->
+<h1>7. Conclusion and Future Work</h1>
+<p>
+  This project implemented and audited an end-to-end news sentiment and market signal pipeline under strict temporal and cost constraints. On formal financial text (Financial PhraseBank), FinBERT achieved 0.882 Macro-F1 and passed all five perturbation robustness tests, clearly outperforming both TF-IDF + Logistic Regression (0.736) and the 0.5B Zero-Shot LLM (0.495). Under domain shift to FiQA, however, FinBERT's accuracy fell to 0.481 Macro-F1 while the Zero-Shot LLM achieved 0.493.
+</p>
+<p>
+  In the 5-fold purged walk-forward equity backtest, all NLP models beat 5-day price momentum on Rank IC and gross Sharpe, yet none survived 10 bps one-way transaction costs at a 1-day holding horizon due to ~90% daily turnover. Extending the holding horizon to 3–5 days partially recovered net Sharpe (+0.420 for TF-IDF at 3 days; +0.273 for FinBERT at 5 days), though Deflated Sharpe probabilities remained below 0.30. These findings highlight why institutional quant workflows prioritize turnover control, sector-neutralization, and honest post-cost validation over headline NLP accuracy alone.
+</p>
+<p>
+  Future work should explore turnover-penalized portfolio optimization (no-trade buffer bands), exponential signal decay across multi-day horizons, sector-neutral z-scoring, and larger instruction-tuned LLMs evaluated with GPU acceleration.
+</p>
+
+<!-- ==================== 8. REFERENCES ==================== -->
+<h1>8. References and Academic Integrity</h1>
+<ol>
+  <li>Araci, D. (2019). <em>FinBERT: Financial Sentiment Analysis with Pre-trained Language Models</em>. arXiv preprint arXiv:1908.10063.</li>
+  <li>Bailey, D. H., &amp; López de Prado, M. (2014). The Deflated Sharpe Ratio: Correcting for Selection Bias, Backtest Overfitting, and Non-Normality. <em>Journal of Portfolio Management</em>, 40(5), 94–107.</li>
+  <li>López de Prado, M. (2018). <em>Advances in Financial Machine Learning</em>. John Wiley &amp; Sons.</li>
+  <li>Loughran, T., &amp; McDonald, B. (2011). When Is a Liability Not a Liability? Textual Analysis, Dictionaries, and 10-Ks. <em>Journal of Finance</em>, 66(1), 35–65.</li>
+  <li>Maia, M., Handschuh, S., Freitas, A., Davis, B., McDermott, R., Zarrouk, M., &amp; Balahur, A. (2018). WWW'18 Open Challenge: Financial Opinion Mining and Question Answering. <em>Companion Proceedings of the Web Conference</em>, 1941–1942.</li>
+  <li>Malo, P., Sinha, A., Korhonen, P., Wallenius, J., &amp; Takala, P. (2014). Good debt or bad debt: Detecting semantic orientations in economic texts. <em>Journal of the Association for Information Science and Technology</em>, 65(4), 782–796.</li>
+  <li>Software &amp; Data Libraries: HuggingFace <code>transformers</code> and <code>datasets</code>, PyTorch, scikit-learn, SHAP, and <code>yfinance</code>.</li>
+</ol>
+<p>
+  <strong>Academic Integrity Disclosure:</strong> An AI coding assistant (Antigravity) was used to help scaffold the Python codebase, debug Windows environment paths, implement the purged walk-forward backtester and explainability scripts, and format this document. All experiments, code executions, and numerical results were verified directly on local outputs, and the author takes full responsibility for every line of code and every claim.
+</p>
 
 </body>
 </html>
