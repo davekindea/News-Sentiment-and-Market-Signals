@@ -99,13 +99,20 @@
 </div>
 
 <div class="fig-row avoid-break">
+  <div class="fig-box" style="width: 100%;">
+    <img src="../results/figures/model_comparison_overview.png" alt="Model comparison overview">
+    <div class="caption">Figure 1: NLP Macro-F1 (FPB vs. FiQA), 1-day L/S Sharpe before/after 10 bps costs, and inference latency (ms/sample).</div>
+  </div>
+</div>
+
+<div class="fig-row avoid-break">
   <div class="fig-box">
     <img src="../results/figures/equity_curves_after_costs.png" alt="Equity curves">
-    <div class="caption">Figure 1: Purged walk-forward L/S equity curves (gross vs. net 10 bps).</div>
+    <div class="caption">Figure 2: Purged walk-forward L/S equity curves (gross vs. net 10 bps).</div>
   </div>
   <div class="fig-box">
     <img src="../results/figures/cost_sensitivity.png" alt="Cost sensitivity">
-    <div class="caption">Figure 2: Net Sharpe decay across 0, 5, 10, and 20 bps one-way costs.</div>
+    <div class="caption">Figure 3: Net Sharpe decay across 0, 5, 10, and 20 bps one-way costs.</div>
   </div>
 </div>
 
@@ -118,9 +125,15 @@
 
 <h2>5. Responsible-AI Check &amp; Failure Governance</h2>
 <div class="fig-row avoid-break">
+  <div class="fig-box" style="width: 100%;">
+    <img src="../results/figures/explainability_comparison.png" alt="Explainability comparison">
+    <div class="caption">Figure 4: (A) TF-IDF global SHAP drivers, (B) FinBERT vs. TF-IDF token attribution on mixed guidance, and (C) perturbation stress tests.</div>
+  </div>
+</div>
+<div class="fig-row avoid-break">
   <div class="fig-box" style="width: 58%;">
-    <img src="../results/figures/responsible_ai_attributions.png" alt="FinBERT attributions">
-    <div class="caption">Figure 3: FinBERT leave-one-token-out polarity attributions.</div>
+    <img src="../results/figures/ticker_bias_and_horizon.png" alt="Ticker bias and horizon">
+    <div class="caption">Figure 5: (A) Ticker polarity bias audit (FinBERT) and (B) holding-horizon ablation (1d–5d @ 10 bps).</div>
   </div>
   <div class="fig-box" style="width: 40%; text-align: left; font-size: 8pt;">
     <ul>

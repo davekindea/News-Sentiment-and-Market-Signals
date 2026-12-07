@@ -66,13 +66,13 @@ pip install -r requirements.txt
 python scripts/run_pipeline.py
 ```
 
-### Run the 5-Minute Live Demo
+### Generate Explainability & Model Comparison Visuals
 ```powershell
-python scripts/demo.py
+python scripts/generate_explainability_visuals.py
 ```
 
 ### Report & Model Card
-See [`reports/PROJECT_REPORT.md`](reports/PROJECT_REPORT.md) for the full 4-page academic report, empirical tables, Responsible-AI audit, and Model Card.
+See [`reports/PROJECT_REPORT.pdf`](reports/PROJECT_REPORT.pdf) (and [`reports/PROJECT_REPORT.md`](reports/PROJECT_REPORT.md)) for the full report, empirical tables, Responsible-AI audit, and Model Card.
 
 ### Fixed Random Seeds
 All experiments fix `seed=42` across `random`, `numpy`, and `torch` via [`set_global_seed`](src/config.py).
